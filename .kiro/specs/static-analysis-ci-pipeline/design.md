@@ -86,7 +86,7 @@ This document describes the technical design for integrating self-contained stat
   </PackageReference>
 
   <!-- Security-focused static analysis -->
-  <PackageReference Include="SecurityCodeScan.VS2019" Version="3.2.0">
+  <PackageReference Include="SecurityCodeScan.VS2019" Version="5.0.0">
     <PrivateAssets>all</PrivateAssets>
     <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
   </PackageReference>
@@ -163,6 +163,8 @@ dotnet_analyzer_diagnostic.SCS.severity = warning
 
 **Purpose**: Add static analysis and vulnerability scanning to CI pipeline
 
+**Target scope**: The CI analyze job analyzes the net8.0 and net10.0 targets only. net472 and netstandard2.0 are not analyzed in CI and must be checked locally. Each target is built with `--framework` because a `TargetFrameworks` override from the command line fails on the dotnet CLI.
+
 **Implementation**:
 
 Add new job to `.github/workflows/dotnetcore.yml`:
@@ -189,16 +191,19 @@ Add new job to `.github/workflows/dotnetcore.yml`:
 
       - name: Run Static Analysis
         run: |
-          dotnet build src/CSRakowski.Parallel/CSRakowski.Parallel.csproj \
-            --configuration Release \
-            --no-restore \
-            /p:EnforceCodeStyleInBuild=true \
-            /p:TreatWarningsAsErrors=true \
-            /warnaserror:SCS \
-            > analyzer-results.log 2>&1 || true
-
-          # Capture exit code for artifact upload
-          echo "ANALYSIS_EXIT_CODE=$?" >> $GITHUB_ENV
+          # Analyze the library for the net8.0 and net10.0 targets only. Each target is built
+          # separately with --framework; the first non-zero exit code is kept.
+          ANALYSIS_EXIT_CODE=0
+          : > analyzer-results.log
+          for fw in net8.0 net10.0; do
+            dotnet build src/CSRakowski.Parallel/CSRakowski.Parallel.csproj --no-restore --configuration Release \
+              --framework "$fw" \
+              -p:EnforceCodeStyleInBuild=true \
+              -p:TreatWarningsAsErrors=true \
+              --warnaserror \
+              >> analyzer-results.log 2>&1 || ANALYSIS_EXIT_CODE=$?
+          done
+          echo "ANALYSIS_EXIT_CODE=${ANALYSIS_EXIT_CODE}" >> $GITHUB_ENV
 
       - name: Check for Vulnerable Packages
         run: |

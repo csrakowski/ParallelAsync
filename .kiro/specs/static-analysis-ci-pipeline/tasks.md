@@ -8,9 +8,9 @@ This implementation plan adds self-contained static analysis and vulnerability s
 
 ## Tasks
 
-- [ ] 1. Add analyzer package references to project file
+- [x] 1. Add analyzer package references to project file
   - Add `Microsoft.CodeAnalysis.NetAnalyzers` package reference (version 9.0.0)
-  - Add `SecurityCodeScan.VS2019` package reference (version 3.2.0)
+  - Add `SecurityCodeScan.VS2019` package reference (version 5.0.0)
   - Configure `PrivateAssets="all"` and `IncludeAssets` to prevent runtime dependency
   - _Requirements: 1.1, 2.1_
 
@@ -19,19 +19,19 @@ This implementation plan adds self-contained static analysis and vulnerability s
   - Run `dotnet build` to verify project compiles with new analyzer references
   - Confirm no new errors from missing packages
 
-- [ ] 2. Configure analyzer severity in .editorconfig
-  - [ ] 2.1 Add NetAnalyzers category severity configuration
+- [x] 2. Configure analyzer severity in .editorconfig
+  - [x] 2.1 Add NetAnalyzers category severity configuration
     - Set Security category to error, Performance/Reliability/Usage to warning, Design/Documentation to suggestion
     - _Requirements: 1.3, 5.2_
 
-  - [ ] 2.2 Add specific rule overrides for library patterns
+  - [x] 2.2 Add specific rule overrides for library patterns
     - Set CA1031 (exception catching) to suggestion
     - Set CA1062 (argument validation) to suggestion
     - Set CA1716 (keyword matching) to none
     - Set CA2007 (ConfigureAwait) to suggestion
     - _Requirements: 7.2_
 
-  - [ ] 2.3 Add SecurityCodeScan severity configuration
+  - [x] 2.3 Add SecurityCodeScan severity configuration
     - Set all SCS rules to warning for initial phase
     - _Requirements: 2.3, 5.1_
 
@@ -40,21 +40,21 @@ This implementation plan adds self-contained static analysis and vulnerability s
   - Confirm .editorconfig changes affect reported warnings
   - Verify severity settings match intended enforcement levels
 
-- [ ] 3. Add static analysis job to GitHub Actions workflow
-  - [ ] 3.1 Create analyze job definition
+- [x] 3. Add static analysis job to GitHub Actions workflow
+  - [x] 3.1 Create analyze job definition
     - Add job with `needs: build` dependency
     - Configure .NET setup for 8.0.x and 10.0.x
     - Add restore dependencies step
     - _Requirements: 3.1_
 
-  - [ ] 3.2 Implement static analysis execution step
+  - [x] 3.2 Implement static analysis execution step
     - Run `dotnet build` with `--no-restore`
     - Enable `EnforceCodeStyleInBuild` and `TreatWarningsAsErrors`
     - Add `/warnaserror:SCS` for security findings
     - Capture output to `analyzer-results.log`
     - _Requirements: 1.2, 2.2, 5.1_
 
-  - [ ] 3.3 Add vulnerability scanning step
+  - [x] 3.3 Add vulnerability scanning step
     - Run `dotnet list package --vulnerable`
     - Run `dotnet list package --deprecated`
     - Capture output to `vulnerability-report.txt`
@@ -68,49 +68,49 @@ This implementation plan adds self-contained static analysis and vulnerability s
   - Save outputs to local files for inspection before CI upload
   - **Note:** This task creates CI configuration but does NOT push to GitHub yet
 
-- [ ] 4. Add artifact upload for analysis results
-  - [ ] 4.1 Configure artifact upload step
+- [x] 4. Add artifact upload for analysis results
+  - [x] 4.1 Configure artifact upload step
     - Upload `analyzer-results.log` and `vulnerability-report.txt`
     - Use `if: always()` to upload on failure
     - Set 30-day retention period
     - _Requirements: 4.1, 4.2, 4.4_
 
-  - [ ] 4.2 Add failure condition step
+  - [x] 4.2 Add failure condition step
     - Fail job when `ANALYSIS_EXIT_CODE != 0` or `VULNERABILITIES_FOUND == true`
     - Output error message directing to artifacts
     - _Requirements: 3.2, 5.1_
 
-- [ ] 5. Checkpoint - Verify local analysis runs successfully
+- [x] 5. Checkpoint - Verify local analysis runs successfully
   - Run `dotnet build` and verify analyzer output appears
   - Run `dotnet list package --vulnerable` and verify no critical findings
   - Run `dotnet list package --deprecated` and verify deprecation status
   - Verify YAML file syntax is valid (no parse errors)
   - Ensure existing build workflow file structure unchanged
 
-- [ ] 6. Update documentation
-  - [ ] 6.1 Update README.md
+- [x] 6. Update documentation
+  - [x] 6.1 Update README.md
     - Add static analysis section describing tools used
     - Document NuGet analyzer packages
     - Reference OpenSSF compliance
     - _Requirements: 6.4_
 
-  - [ ] 6.2 Update CONTRIBUTING.md
+  - [x] 6.2 Update CONTRIBUTING.md
     - Document warning policy for contributors
     - Explain security findings enforcement
     - Describe suppression mechanism for justified cases
     - _Requirements: 5.4, 7.5_
 
-- [ ] 7. Checkpoint - Verify documentation is complete
+- [x] 7. Checkpoint - Verify documentation is complete
   - Ensure README has static analysis section
   - Ensure CONTRIBUTING has warning policy
   - Ensure OpenSSF badge requirements are documented
 
-- [ ] 8. Implement Phase 1 non-breaking rollout configuration
-  - [ ] 8.1 Add `continue-on-error: true` to analysis job in YAML
+- [x] 8. Implement Phase 1 non-breaking rollout configuration
+  - [x] 8.1 Add `continue-on-error: true` to analysis job in YAML
     - Ensure analysis runs but doesn't block PRs initially
     - _Requirements: 7.4_
 
-  - [ ] 8.2 Verify local build succeeds with all changes
+  - [x] 8.2 Verify local build succeeds with all changes
     - Run `dotnet build` to confirm project still compiles
     - Run `dotnet test` to confirm tests pass
     - Run `dotnet pack` to confirm package creation works
@@ -118,7 +118,7 @@ This implementation plan adds self-contained static analysis and vulnerability s
 
   **Note:** This task configures CI for phased rollout but does NOT push to GitHub. The `continue-on-error: true` setting will take effect when the changes are pushed.
 
-- [ ] 9. Final checkpoint - Verify all local requirements are satisfied
+- [x] 9. Final checkpoint - Verify all local requirements are satisfied
   - All analyzer packages referenced correctly and restore successfully
   - EditorConfig configured with appropriate severities
   - CI workflow YAML has valid syntax and includes analysis job
