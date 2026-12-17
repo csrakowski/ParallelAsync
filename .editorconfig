@@ -209,3 +209,35 @@ indent_size = 2
 end_of_line = lf
 [*.{cmd,bat}]
 end_of_line = crlf
+
+#####################################################
+# Microsoft.CodeAnalysis.NetAnalyzers Configuration #
+#####################################################
+
+# Enable recommended analyzers (CA rules)
+dotnet_analyzer_diagnostic.category-Security.severity = error
+dotnet_analyzer_diagnostic.category-Performance.severity = warning
+dotnet_analyzer_diagnostic.category-Reliability.severity = warning
+dotnet_analyzer_diagnostic.category-Usage.severity = warning
+dotnet_analyzer_diagnostic.category-Design.severity = suggestion
+dotnet_analyzer_diagnostic.category-Documentation.severity = suggestion
+
+# Specific rule overrides for library patterns
+# CA1031: Do not catch general exception types (common in async helpers)
+dotnet_diagnostic.CA1031.severity = suggestion
+
+# CA1062: Validate arguments of public methods (handled by caller in many cases)
+dotnet_diagnostic.CA1062.severity = suggestion
+
+# CA1716: Identifiers should not match keywords (Parallel.ForEach is acceptable)
+dotnet_diagnostic.CA1716.severity = none
+
+# CA2007: Do not directly await a Task (library pattern for ConfigureAwait)
+dotnet_diagnostic.CA2007.severity = suggestion
+
+#################################################
+# SecurityCodeScan Configuration                #
+#################################################
+
+# All security findings as warnings during initial phase
+dotnet_analyzer_diagnostic.SCS.severity = warning

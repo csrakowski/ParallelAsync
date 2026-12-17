@@ -55,6 +55,26 @@ await foreach (var result in resultStream)
 ```
 
 
+# Static analysis
+
+Every push and pull request runs static analysis and dependency checks. The `analyze` job in `.github/workflows/dotnetcore.yml` runs after the `build` job and performs these steps:
+
+* **Analyzer build.** A Release build runs with `TreatWarningsAsErrors=true`. Any analyzer warning fails the job.
+* **Vulnerability scan.** `dotnet list package --vulnerable --include-transitive` checks direct and transitive packages. Finding a vulnerable package fails the job.
+* **Deprecation scan.** `dotnet list package --deprecated --include-transitive` reports deprecated packages in the report artifact. It does not fail the job.
+* **Analyzer log.** The build output is saved to `analyzer-results.log`.
+
+The job uploads `analyzer-results.log` and `vulnerability-report.txt` as the `static-analysis-results` artifact, which is kept for 30 days.
+
+The library references these analyzer packages in `src/CSRakowski.Parallel/CSRakowski.Parallel.csproj`. Both use `PrivateAssets="all"`, so they do not flow to consumers of the NuGet package.
+
+| Package | Version | Purpose |
+| --- | --- | --- |
+| `Microsoft.CodeAnalysis.NetAnalyzers` | 9.0.0 | Microsoft's official .NET analyzers for code quality and correctness |
+| `SecurityCodeScan.VS2019` | 5.0.0 | Security-focused static analysis rules |
+
+Static analysis and vulnerability scanning support the [OpenSSF Best Practices](https://www.bestpractices.dev/projects/8154) static analysis criterion, which this project works toward.
+
 # Release notes
 
 ### 1.8.1

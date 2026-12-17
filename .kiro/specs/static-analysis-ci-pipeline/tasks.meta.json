@@ -1,0 +1,184 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Add analyzer package references to project file": [
+      {
+        "executionId": "0f999daf-2238-4d8a-a504-eaf99ffbded3",
+        "chatSessionId": "sess_f883b897-2c87-429e-8667-812d5c3d0579",
+        "timestamp": 1794914236964
+      },
+      {
+        "executionId": "0f999daf-2238-4d8a-a504-eaf99ffbded3",
+        "chatSessionId": "sess_f883b897-2c87-429e-8667-812d5c3d0579",
+        "timestamp": 1794914531293
+      }
+    ],
+    "2.1 Add NetAnalyzers category severity configuration": [
+      {
+        "executionId": "74599218-f0de-47f3-b643-8a4e155c6b50",
+        "chatSessionId": "sess_1d4d1568-df8e-4196-a354-60428d996a1d",
+        "timestamp": 1794914779481
+      },
+      {
+        "executionId": "74599218-f0de-47f3-b643-8a4e155c6b50",
+        "chatSessionId": "sess_1d4d1568-df8e-4196-a354-60428d996a1d",
+        "timestamp": 1794914889470
+      }
+    ],
+    "2.2 Add specific rule overrides for library patterns": [
+      {
+        "executionId": "74599218-f0de-47f3-b643-8a4e155c6b50",
+        "chatSessionId": "sess_1d4d1568-df8e-4196-a354-60428d996a1d",
+        "timestamp": 1794914917846
+      },
+      {
+        "executionId": "74599218-f0de-47f3-b643-8a4e155c6b50",
+        "chatSessionId": "sess_1d4d1568-df8e-4196-a354-60428d996a1d",
+        "timestamp": 1794915240969
+      }
+    ],
+    "2.3 Add SecurityCodeScan severity configuration": [
+      {
+        "executionId": "74599218-f0de-47f3-b643-8a4e155c6b50",
+        "chatSessionId": "sess_1d4d1568-df8e-4196-a354-60428d996a1d",
+        "timestamp": 1794914918514
+      },
+      {
+        "executionId": "74599218-f0de-47f3-b643-8a4e155c6b50",
+        "chatSessionId": "sess_1d4d1568-df8e-4196-a354-60428d996a1d",
+        "timestamp": 1794915240195
+      }
+    ],
+    "2. Configure analyzer severity in .editorconfig": [
+      {
+        "executionId": "74599218-f0de-47f3-b643-8a4e155c6b50",
+        "chatSessionId": "sess_1d4d1568-df8e-4196-a354-60428d996a1d",
+        "timestamp": 1794915241036
+      }
+    ],
+    "4. Add artifact upload for analysis results": [
+      {
+        "executionId": "818715f2-8c0c-48e4-98ff-e2c772738fd4",
+        "chatSessionId": "sess_b089525d-589f-4e56-95ce-e23bd304b903",
+        "timestamp": 1794924286909
+      },
+      {
+        "executionId": "818715f2-8c0c-48e4-98ff-e2c772738fd4",
+        "chatSessionId": "sess_b089525d-589f-4e56-95ce-e23bd304b903",
+        "timestamp": 1794925034094
+      }
+    ],
+    "4.1 Configure artifact upload step": [
+      {
+        "executionId": "818715f2-8c0c-48e4-98ff-e2c772738fd4",
+        "chatSessionId": "sess_b089525d-589f-4e56-95ce-e23bd304b903",
+        "timestamp": 1794925056476
+      }
+    ],
+    "4.2 Add failure condition step": [
+      {
+        "executionId": "818715f2-8c0c-48e4-98ff-e2c772738fd4",
+        "chatSessionId": "sess_b089525d-589f-4e56-95ce-e23bd304b903",
+        "timestamp": 1794925082360
+      }
+    ],
+    "5. Checkpoint - Verify local analysis runs successfully": [
+      {
+        "executionId": "99d4bcf6-009c-4e4f-a6c6-9157e0303411",
+        "chatSessionId": "sess_90ee78cf-b642-4cb5-a148-821db9142bed",
+        "timestamp": 1794925502013
+      },
+      {
+        "executionId": "7cfd1d5d-cd0b-4ba8-9397-3eb8b547a422",
+        "chatSessionId": "sess_90ee78cf-b642-4cb5-a148-821db9142bed",
+        "timestamp": 1794928221763
+      }
+    ],
+    "6. Update documentation": [
+      {
+        "executionId": "65b1d389-3ab8-42b7-a7d9-e2f62c01d67d",
+        "chatSessionId": "sess_80b410d1-b5b4-480e-b125-ca8e6e38076a",
+        "timestamp": 1794928423024
+      },
+      {
+        "executionId": "65b1d389-3ab8-42b7-a7d9-e2f62c01d67d",
+        "chatSessionId": "sess_80b410d1-b5b4-480e-b125-ca8e6e38076a",
+        "timestamp": 1794928501088
+      }
+    ],
+    "6.1 Update README.md": [
+      {
+        "executionId": "65b1d389-3ab8-42b7-a7d9-e2f62c01d67d",
+        "chatSessionId": "sess_80b410d1-b5b4-480e-b125-ca8e6e38076a",
+        "timestamp": 1794928427730
+      },
+      {
+        "executionId": "65b1d389-3ab8-42b7-a7d9-e2f62c01d67d",
+        "chatSessionId": "sess_80b410d1-b5b4-480e-b125-ca8e6e38076a",
+        "timestamp": 1794928500890
+      }
+    ],
+    "6.2 Update CONTRIBUTING.md": [
+      {
+        "executionId": "65b1d389-3ab8-42b7-a7d9-e2f62c01d67d",
+        "chatSessionId": "sess_80b410d1-b5b4-480e-b125-ca8e6e38076a",
+        "timestamp": 1794928427776
+      },
+      {
+        "executionId": "65b1d389-3ab8-42b7-a7d9-e2f62c01d67d",
+        "chatSessionId": "sess_80b410d1-b5b4-480e-b125-ca8e6e38076a",
+        "timestamp": 1794928501035
+      }
+    ],
+    "7. Checkpoint - Verify documentation is complete": [
+      {
+        "executionId": "a433b119-9c73-4a7d-a7c8-773e55ca51ff",
+        "chatSessionId": "sess_67a66f15-2998-4676-a273-37ab9a0a318a",
+        "timestamp": 1794933270627
+      },
+      {
+        "executionId": "a433b119-9c73-4a7d-a7c8-773e55ca51ff",
+        "chatSessionId": "sess_67a66f15-2998-4676-a273-37ab9a0a318a",
+        "timestamp": 1794933384120
+      }
+    ],
+    "8. Implement Phase 1 non-breaking rollout configuration": [
+      {
+        "executionId": "9b1151d2-0deb-43a3-82c3-907ac9ca1649",
+        "chatSessionId": "sess_18f9e9d2-12e1-4a92-86f1-53c051b0ffeb",
+        "timestamp": 1794934812542
+      },
+      {
+        "executionId": "9b1151d2-0deb-43a3-82c3-907ac9ca1649",
+        "chatSessionId": "sess_18f9e9d2-12e1-4a92-86f1-53c051b0ffeb",
+        "timestamp": 1794935074286
+      }
+    ],
+    "8.1 Add `continue-on-error: true` to analysis job in YAML": [
+      {
+        "executionId": "9b1151d2-0deb-43a3-82c3-907ac9ca1649",
+        "chatSessionId": "sess_18f9e9d2-12e1-4a92-86f1-53c051b0ffeb",
+        "timestamp": 1794935074163
+      }
+    ],
+    "8.2 Verify local build succeeds with all changes": [
+      {
+        "executionId": "9b1151d2-0deb-43a3-82c3-907ac9ca1649",
+        "chatSessionId": "sess_18f9e9d2-12e1-4a92-86f1-53c051b0ffeb",
+        "timestamp": 1794935074247
+      }
+    ],
+    "9. Final checkpoint - Verify all local requirements are satisfied": [
+      {
+        "executionId": "532f814c-025f-42f8-9650-135ffd4eda8d",
+        "chatSessionId": "sess_8c4dffd8-2098-4c65-86e4-d5f36b52029e",
+        "timestamp": 1794935148644
+      },
+      {
+        "executionId": "091476ae-a214-4f54-ab16-894ee25fac39",
+        "chatSessionId": "sess_8c4dffd8-2098-4c65-86e4-d5f36b52029e",
+        "timestamp": 1794936802761
+      }
+    ]
+  }
+}

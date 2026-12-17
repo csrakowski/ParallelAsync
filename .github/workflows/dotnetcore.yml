@@ -120,3 +120,94 @@ jobs:
         path: TestResults-windows-latest-${{ matrix.framework }}
       # Use always() to always run this step to publish test results when there are test failures
       if: ${{ always() }}
+
+  analyze:
+    name: Static analysis and security
+    needs: build
+    runs-on: ubuntu-latest
+    continue-on-error: true  # Phase 1: informational, does not block PRs (Req 7.4)
+    steps:
+    - name: Check out code onto host
+      uses: actions/checkout@v7
+
+    - name: Setup .Net 8.0
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: '8.0.x'
+
+    - name: Setup .Net 10.0
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: '10.0.x'
+
+    - name: Dotnet info
+      run: |
+        dotnet --version
+        dotnet --info
+
+    - name: Clear nuget cache
+      run: |
+        dotnet clean
+        dotnet nuget locals all --clear
+
+    - name: Dotnet restore
+      run: dotnet restore
+
+    - name: Run static analysis and capture exit code
+      id: static-analysis
+      run: |
+        # Run static analysis, capture exit code and output to file.
+        # "|| ANALYSIS_EXIT_CODE=$?" keeps the step alive under bash -e so the exit code is recorded.
+        ANALYSIS_EXIT_CODE=0
+        # Analyze the library only, for the .NET 8.0 and .NET 10.0 targets. Each target is built
+        # separately with --framework; the first non-zero exit code is kept.
+        : > analyzer-results.log
+        for fw in net8.0 net10.0; do
+          dotnet build src/CSRakowski.Parallel/CSRakowski.Parallel.csproj --no-restore --configuration Release \
+            --framework "$fw" \
+            -p:EnforceCodeStyleInBuild=true \
+            -p:TreatWarningsAsErrors=true \
+            --warnaserror \
+            >> analyzer-results.log 2>&1 || ANALYSIS_EXIT_CODE=$?
+        done
+        echo "ANALYSIS_EXIT_CODE=${ANALYSIS_EXIT_CODE}" >> $GITHUB_OUTPUT
+        echo "ANALYSIS_EXIT_CODE=${ANALYSIS_EXIT_CODE}" >> $GITHUB_ENV
+
+    - name: Run security vulnerability scan
+      id: vulnerability-scan
+      run: |
+        # Run vulnerability scan and capture output
+        echo "=== Vulnerable Packages Scan ===" > vulnerability-report.txt
+        dotnet list package --vulnerable --include-transitive >> vulnerability-report.txt 2>&1
+        echo -e "\n\n=== Deprecated Packages Scan ===" >> vulnerability-report.txt
+        dotnet list package --deprecated --include-transitive >> vulnerability-report.txt 2>&1
+
+        # Check if vulnerabilities were found
+        if grep -q "has the following vulnerable packages" vulnerability-report.txt; then
+          echo "::warning::Vulnerable packages detected"
+          echo "VULNERABILITIES_FOUND=true" >> $GITHUB_ENV
+          echo "VULNERABILITIES_FOUND=true" >> $GITHUB_OUTPUT
+        else
+          echo "VULNERABILITIES_FOUND=false" >> $GITHUB_ENV
+          echo "VULNERABILITIES_FOUND=false" >> $GITHUB_OUTPUT
+        fi
+
+    # Task 4.1: Configure artifact upload step
+    - name: Upload analysis artifacts
+      uses: actions/upload-artifact@v7
+      if: always()  # Upload even if job fails
+      with:
+        name: static-analysis-results
+        path: |
+          analyzer-results.log
+          vulnerability-report.txt
+        retention-days: 30
+
+    # Task 4.2: Add failure condition step
+    - name: Fail on analysis or security issues
+      if: steps.static-analysis.outputs.ANALYSIS_EXIT_CODE != '0' || env.VULNERABILITIES_FOUND == 'true'
+      run: |
+        echo "::error::Static analysis or vulnerability check failed. Review artifacts in the 'static-analysis-results' artifact."
+        echo "ANALYSIS_EXIT_CODE: ${{ steps.static-analysis.outputs.ANALYSIS_EXIT_CODE }}"
+        echo "VULNERABILITIES_FOUND: ${{ env.VULNERABILITIES_FOUND }}"
+        exit 1
