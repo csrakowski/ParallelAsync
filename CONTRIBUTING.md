@@ -10,6 +10,7 @@ Thank you for your interest in contributing to ParallelAsync! This document prov
 - [How to Contribute](#how-to-contribute)
 - [Pull Request Process](#pull-request-process)
 - [Coding Standards](#coding-standards)
+- [Static Analysis and Security Policy](#static-analysis-and-security-policy)
 - [Testing Requirements](#testing-requirements)
 - [Communication](#communication)
 - [License](#license)
@@ -116,6 +117,56 @@ dotnet test
 - Add XML documentation comments for public APIs
 - Keep methods focused and concise
 - Avoid unnecessary complexity
+
+## Static Analysis and Security Policy
+
+The `CSRakowski.Parallel` library project references two analyzer packages: `Microsoft.CodeAnalysis.NetAnalyzers` and `SecurityCodeScan.VS2019`. Severities for their rules are set in `.editorconfig`. The `analyze` job in the GitHub Actions workflow runs the analyzers and the package vulnerability scan, and uploads its results as the `static-analysis-results` artifact (`analyzer-results.log` and `vulnerability-report.txt`).
+
+### Warning Policy
+
+- Analyzer warnings show up in your local `dotnet build` output. They do not stop a local build.
+- The `analyze` job builds with `TreatWarningsAsErrors=true`, so any warning fails that job.
+- Fix a warning in the code you change. If the warning does not apply, suppress it with a justification (see [Suppressing a Finding](#suppressing-a-finding)).
+- To reproduce the CI analysis locally, run `dotnet build --no-restore --configuration Release -p:EnforceCodeStyleInBuild=true -p:TreatWarningsAsErrors=true`.
+
+### Enforcement
+
+The `analyze` job is in Phase 1 of the rollout and sets `continue-on-error: true`. Findings appear in the job log and the `static-analysis-results` artifact, but a failing `analyze` job does not block pull requests. After the Phase 1 results have been reviewed, `continue-on-error` is removed and the job becomes mandatory. Update this section when that change is made.
+
+Security findings are handled as follows:
+
+- **SecurityCodeScan (SCS) findings are errors.** The analyze job passes `TreatWarningsAsErrors=true` and `--warnaserror`, so every SCS finding fails the job, the same as any other analyzer warning.
+- **Vulnerable packages fail the job.** The job runs `dotnet list package --vulnerable --include-transitive`. A vulnerable direct or transitive package fails the job.
+- **Deprecated packages are informational.** The job runs `dotnet list package --deprecated --include-transitive` and records the result in `vulnerability-report.txt`. Deprecated packages do not fail the job.
+
+### Suppressing a Finding
+
+Suppress a finding only when the rule does not apply to the code, or when the flagged code is intentional and safe. Follow these rules:
+
+- **Use the specific rule ID.** Blanket suppressions, such as disabling a whole category, are not accepted.
+- **Add a justification comment.** Explain why the code is safe in the same comment as the suppression.
+- **Keep the scope small.** Suppress the narrowest scope that works.
+- **Explain the suppression in the PR description.** Reviewers need to see each suppression and its reason.
+
+There are two ways to suppress a finding.
+
+**Inline `#pragma`** for a single statement or block:
+
+```csharp
+#pragma warning disable SCS0005 // Justification: jitter for retry backoff, not used for security
+var jitter = new Random();
+#pragma warning restore SCS0005
+```
+
+**Scoped `.editorconfig` override** for a specific file. Add a section that matches only that file:
+
+```ini
+[src/CSRakowski.Parallel/Helpers/ListHelpers.cs]
+# Justification: <why this rule does not apply to this file>
+dotnet_diagnostic.CA1062.severity = none
+```
+
+Changes to the global severities in `.editorconfig` affect every file. Call them out explicitly in the PR description and expect maintainer review.
 
 ## Testing Requirements
 
