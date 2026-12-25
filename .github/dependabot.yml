@@ -14,7 +14,11 @@ updates:
           - "coverlet.*"
       benchmarkdotnet:
         patterns:
-          - "BenchmarkDotNet.*" 
+          - "BenchmarkDotNet.*"
+      codeAnalysis:
+        patterns:
+          - "SecurityCodeScan.*"
+          - "Microsoft.CodeAnalysis.*"
       system-packages:
         patterns:
           - "System.*"
